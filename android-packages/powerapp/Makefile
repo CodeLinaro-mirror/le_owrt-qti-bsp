@@ -10,8 +10,8 @@ PKG_LICENSE:=BSD-3-Clause
 LOCAL_SRC ?= $(TOPDIR)/src/system/core/powerapp
 include $(INCLUDE_DIR)/package.mk
 
-ifeq ($(BOARD), sdx35)
-	TARGET_CFLAGS += -DIS_KUNO
+ifneq ($(filter sdx35 sdx75:sdx75_32,$(BOARD) $(BOARD):$(SUBTARGET)),)
+	TARGET_CFLAGS += -DIS_32BIT
 endif
 
 define Package/$(PKG_NAME)
