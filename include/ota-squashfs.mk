@@ -54,15 +54,18 @@ define Ota/Build/target-files-zip-sqsh
 
 	# copy the contents of system overlayfs
 	cp -r $(IMAGE_ROOTFS)/overlay/. $(OTA_TARGET_IMAGE_ROOTFS_SQSH)/DATA/.
-	cp -r ${IMAGE_ROOTFS}/../recovery/root-$(BOARD)/. $(OTA_TARGET_IMAGE_ROOTFS_SQSH)/RECOVERY/.
+	#cp -r ${IMAGE_ROOTFS}/../recovery/root-$(BOARD)/. $(OTA_TARGET_IMAGE_ROOTFS_SQSH)/RECOVERY/.
 
 	#generate recovery.fstab which is used by the updater-script
 	echo #mount point fstype device [device2] >> $(OTA_TARGET_IMAGE_ROOTFS_SQSH)/RECOVERY/recovery.fstab
 	echo /boot mtd boot >> $(OTA_TARGET_IMAGE_ROOTFS_SQSH)/RECOVERY/recovery.fstab
 	echo ${IMAGE_SYSTEM_MOUNT_POINT_SQSH} squashfs /dev/block/bootdevice/by-name/rootfs >> $(OTA_TARGET_IMAGE_ROOTFS_SQSH)/RECOVERY/recovery.fstab
 
-	#Getting content for OTA folder
+	#Getting content for OTA older
 	mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/OTA/bin
+	mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/RECOVERY/usr/bin
+        cp $(BUILD_DIR)/recovery-1.0/.pkgdir/applypatch/usr/bin/applypatch ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/RECOVERY/usr/bin/applypatch
+        cp $(BUILD_DIR)/recovery-1.0/.pkgdir/updater/usr/bin/updater ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/RECOVERY/usr/bin/updater
 	cp ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/RECOVERY/usr/bin/applypatch ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/OTA/bin/.
 	cp ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/RECOVERY/usr/bin/updater ${OTA_TARGET_IMAGE_ROOTFS_SQSH}/OTA/bin/.
 
