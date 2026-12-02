@@ -8,7 +8,7 @@ STOP=95
 
 
 start() {
-        /etc/initscripts/start_pcie
+        /usr/bin/start_pcie
 }
 
 stop() {
