@@ -76,7 +76,7 @@ define Ota/Build/target-files-zip-emmc-sqsh
 
 	# copy the contents of system overlayfs
 	cp -r $(IMAGE_ROOTFS)/overlay/. $(OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH)/DATA/.
-	cp -r ${IMAGE_ROOTFS}/../recovery/root-$(BOARD)/. $(OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH)/RECOVERY/.
+	#cp -r ${IMAGE_ROOTFS}/../recovery/root-$(BOARD)/. $(OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH)/RECOVERY/.
 
 	#generate recovery.fstab which is used by the updater-script
 	echo #mount point fstype device [device2] >> $(OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH)/RECOVERY/recovery.fstab
@@ -86,6 +86,9 @@ define Ota/Build/target-files-zip-emmc-sqsh
 
 	#Getting content for OTA folder
 	mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/OTA/bin
+	mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/RECOVERY/usr/bin
+	cp $(BUILD_DIR)/recovery-1.0/.pkgdir/applypatch/usr/bin/applypatch ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/RECOVERY/usr/bin/applypatch
+	cp $(BUILD_DIR)/recovery-1.0/.pkgdir/updater/usr/bin/updater ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/RECOVERY/usr/bin/updater
 	cp ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/RECOVERY/usr/bin/applypatch ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/OTA/bin/.
 	cp ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/RECOVERY/usr/bin/updater ${OTA_TARGET_IMAGE_ROOTFS_EMMC_SQSH}/OTA/bin/.
 

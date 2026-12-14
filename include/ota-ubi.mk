@@ -95,9 +95,12 @@ define Ota/Build/target-files-zip-ubi
 	#ln -snf ../run var/run
 
 	# copy the contents of recovery rootfs
-	cp -r ${IMAGE_ROOTFS}/../recovery/root-$(BOARD)/. $(OTA_TARGET_IMAGE_ROOTFS_UBI)/RECOVERY/.
-
-	#generate recovery.fstab which is used by the updater-script
+	#cp -r ${IMAGE_ROOTFS}/../recovery/root-$(BOARD)/. $(OTA_TARGET_IMAGE_ROOTFS_UBI)/RECOVERY/.
+        mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_UBI}/RECOVERY/usr/bin
+        cp $(BUILD_DIR)/recovery-1.0/.pkgdir/applypatch/usr/bin/applypatch ${OTA_TARGET_IMAGE_ROOTFS_UBI}/RECOVERY/usr/bin/applypatch
+	cp $(BUILD_DIR)/recovery-1.0/.pkgdir/updater/usr/bin/updater ${OTA_TARGET_IMAGE_ROOTFS_UBI}/RECOVERY/usr/bin/updater
+ 
+         #generate recovery.fstab which is used by the updater-script
 	#echo #mount point fstype device [device2] >> $(OTA_TARGET_IMAGE_ROOTFS_UBI)/RECOVERY/recovery.fstab
 	echo /boot     mtd     boot >> ${OTA_TARGET_IMAGE_ROOTFS_UBI}/RECOVERY/recovery.fstab
 	echo /cache    ubifs  cache >> ${OTA_TARGET_IMAGE_ROOTFS_UBI}/RECOVERY/recovery.fstab
